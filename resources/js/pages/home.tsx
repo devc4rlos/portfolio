@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import React, { Suspense } from 'react';
 
 import Header from '@/components/header';
@@ -11,6 +11,10 @@ const Contact = React.lazy(() => import('@/components/contact'));
 const Footer = React.lazy(() => import('@/components/footer'));
 
 export default function Home() {
+    const { app } = usePage().props as any;
+
+    const currentUrl = app.current_url;
+
     return (
         <main>
             <Head>
@@ -29,16 +33,14 @@ export default function Home() {
                     property="og:description"
                     content="Construindo aplicações web robustas e eficientes com foco no ecossistema Laravel."
                 />
-                <meta
-                    property="og:url"
-                    content="https://carlosalexandre.com.br"
-                />
                 <meta property="og:image" content="/images/preview.png" />
                 <meta property="og:type" content="website" />
                 <meta name="robots" content="index, follow" />
                 <meta name="author" content="Carlos Alexandre" />
                 <meta name="theme-color" content="#2563eb" />
                 <link rel="manifest" href="/images/favicon/site.webmanifest" />
+                <meta property="og:url" content={currentUrl} />
+                <link rel="canonical" href={currentUrl} />
                 <link
                     rel="preload"
                     as="image"
